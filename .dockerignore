@@ -1,0 +1,8 @@
+.git
+.vscode
+.idea
+*.db
+.env
+*.DS_Store
+*_test.go
+.gitignore

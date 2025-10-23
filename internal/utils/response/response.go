@@ -1,0 +1,56 @@
+package response
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"strings"
+
+	"github.com/go-playground/validator/v10"
+)
+
+type Response struct {
+	Status string
+	Error string
+}
+
+func WriteJson(w http.ResponseWriter, status int, data interface {}) error {
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+
+	return json.NewEncoder(w).Encode(data)
+}
+
+func GeneralError (err error) Response {
+	return Response{
+		Status: "Error",
+		Error: err.Error(),
+	}
+}
+
+
+func ValidationErrors (errs validator.ValidationErrors) Response {
+	var errorMsgs[] string
+
+	for _, err := range errs {
+		switch err.ActualTag() {
+		case "required" :
+			errorMsgs = append(errorMsgs, fmt.Sprintf("field %s is required field", err.Field()))
+
+		default:
+			errorMsgs = append(errorMsgs, fmt.Sprintf("field %s is invalid", err.Field()))
+		}
+	}
+
+	return Response{
+		Status: "Error",
+		Error: strings.Join(errorMsgs, ", "),
+	}
+}
+
+func TokenValidationErrors (message string) Response {
+	return Response{
+		Error: message,
+	}
+}

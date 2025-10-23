@@ -1,0 +1,7 @@
+# development configuration is defined here
+
+env: "dev"
+storage_path: "storage/storage.db"
+postgresql_dsn: "postgresql://neondb_owner:npg_P5ABbCGjwoz9@ep-winter-wave-a1011v4d-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+http_server: 
+  address: ":8082"
